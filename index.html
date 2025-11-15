@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cycle Bazaar</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body>
+    <header class="sticky-header">
+      <h1>🚴 Cycle Bazaar</h1>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="cart.html" id="cart-indicator">🛒 <span id="cart-badge">0</span></a>
+        <label class="dark-mode-toggle">
+          🌙 <input type="checkbox" id="theme-toggle" />
+        </label>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h2>🚲 Buy & Sell Cycles in Your City</h2>
+      <p>Explore new and used cycles near you.</p>
+      <div class="search-bar">
+        <input
+          type="text"
+          placeholder="Enter city to search"
+          id="manual-location-input"
+        />
+        <button onclick="filterByManualLocation()">
+          🔍 Search City
+        </button>
+      </div>
+
+      <div class="category-filters">
+        <button onclick="filterByCategory('All')">All</button>
+        <button onclick="filterByCategory('City')">City</button>
+        <button onclick="filterByCategory('Mountain')">Mountain</button>
+        <button onclick="filterByCategory('Hybrid')">Hybrid</button>
+        <button onclick="filterByCategory('Kids')">Kids</button>
+        <button onclick="filterByCategory('Touring')">Touring</button>
+      </div>
+
+      <div class="sort-options">
+        <button onclick="sortByPrice('low')">⬇ Price: Low to High</button>
+        <button onclick="sortByPrice('high')">⬆ Price: High to Low</button>
+      </div>
+
+      <div class="price-filter">
+        <input type="number" placeholder="Min ₹" id="min-price" />
+        <input type="number" placeholder="Max ₹" id="max-price" />
+        <button onclick="filterByPriceRange()">💰 Filter Price</button>
+      </div>
+    </section>
+
+    <div id="loader" class="loader hidden"></div>
+
+    <section class="cycle-list"></section>
+
+    <footer>
+      <p>© 2025 Cycle Bazaar. All rights reserved.</p>
+    </footer>
+
+    <div id="quickViewModal" class="modal">
+      <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <div id="modal-cycle-details"></div>
+      </div>
+    </div>
+
+    <script>
+      const toggle = document.getElementById("theme-toggle");
+      toggle.addEventListener("change", () => {
+        document.body.classList.toggle("dark-mode");
+      });
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>

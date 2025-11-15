@@ -1,0 +1,733 @@
+/* --- Root Variables for Color Palette --- */
+:root {
+    --primary-color: #007bff; /* A vibrant blue */
+    --secondary-color: #6c757d; /* A sophisticated gray */
+    --accent-color: #28a745; /* A fresh green */
+    --text-primary: #343a40; /* Dark gray for primary text */
+    --text-secondary: #6c757d; /* Medium gray for secondary text */
+    --bg-light: #f8f9fa; /* Very light gray background */
+    --bg-dark: #343a40; /* Dark background */
+    --border-color: #dee2e6; /* Light gray border */
+    --box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08); /* Subtle box shadow */
+    --border-radius: 0.3rem; /* Gentle rounded corners */
+    --font-family-base: 'Nunito', sans-serif; /* A modern, readable font */
+}
+
+/* --- General Body Styles --- */
+body {
+    font-family: var(--font-family-base);
+    margin: 0;
+    background-color: var(--bg-light);
+    color: var(--text-primary);
+    line-height: 1.7;
+}
+
+/* --- Header Styles --- */
+header {
+    background-color: var(--bg-dark);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--box-shadow);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.2rem;
+}
+
+nav a {
+    color: #eee;
+    margin: 0 1.2rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+nav #cart-indicator {
+    color: white;
+    margin-left: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 0.6rem 1rem;
+    border-radius: var(--border-radius);
+    background-color: var(--primary-color);
+    transition: background-color 0.3s ease;
+}
+
+nav #cart-indicator:hover {
+    background-color: darken(var(--primary-color), 10%);
+}
+
+/* --- Hero Section Styles --- */
+.hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background-color: white;
+}
+
+.hero h2 {
+    color: var(--primary-color);
+    font-size: 2.8rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.hero p {
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    margin-bottom: 2.5rem;
+}
+
+.hero input[type="text"] {
+    padding: 0.8rem;
+    width: 80%;
+    max-width: 300px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+}
+
+.hero button {
+    padding: 0.8rem 1.5rem;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.hero button:hover {
+    background-color: darken(var(--accent-color), 10%);
+}
+
+.category-filters,
+.sort-options,
+.price-filter {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.category-filters button,
+.sort-options button,
+.price-filter button {
+    padding: 0.6rem 1.2rem;
+    margin: 0.3rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    background-color: var(--bg-light);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.category-filters button:hover,
+.sort-options button:hover,
+.price-filter button:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.price-filter input[type="number"] {
+    padding: 0.6rem;
+    margin: 0 0.5rem;
+    width: 100px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 0.9rem;
+}
+
+/* --- Cycle List Styles --- */
+.cycle-list {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    flex-wrap: wrap;
+}
+
+.cycle-card {
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    width: calc(50% - 1rem); /* Two cards side-by-side on larger screens */
+    max-width: 400px;
+    box-shadow: var(--box-shadow);
+    background-color: white;
+}
+
+.card-image {
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    overflow: hidden;
+    border-right: 1px solid var(--border-color); /* Visual separation */
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s ease-in-out;
+}
+
+.card-image img:hover {
+    transform: scale(1.03);
+}
+
+.card-details {
+    padding: 1rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-details h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+.card-details .price {
+    font-weight: bold;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.card-details .location,
+.card-details .brand,
+.card-details .year {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.3rem;
+}
+
+.card-details button {
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    background-color: white;
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    align-self: flex-start;
+    font-size: 0.9rem;
+}
+
+.card-details button:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.cycle-list p {
+    font-style: italic;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+/* --- Footer Styles --- */
+footer {
+    background-color: var(--bg-dark);
+    color: #eee;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* --- Styles for the details page --- */
+.cycle-details {
+    background-color: white;
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 800px;
+    box-shadow: var(--box-shadow);
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+.cycle-details img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    margin-bottom: 1.5rem;
+}
+
+.cycle-details h2 {
+    color: var(--primary-color);
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.cycle-details p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.cycle-details button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+    margin: 0.5rem;
+}
+
+.cycle-details button:hover {
+    background-color: darken(var(--primary-color), 10%);
+}
+
+/* --- Styles for the cart page --- */
+.cart-page {
+    background-color: white;
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 800px;
+    box-shadow: var(--box-shadow);
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+.cart-page h2 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+
+#cart-items {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+}
+
+.cart-item img {
+    width: 80px;
+    height: auto;
+    margin-right: 1rem;
+    border-radius: var(--border-radius);
+}
+
+.item-details {
+    flex-grow: 1;
+}
+
+.item-details h3 {
+    margin-top: 0;
+    margin-bottom: 0.3rem;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.item-details .price {
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.cart-item .remove-from-cart {
+    background-color: #dc3545; /* A more standard red for remove */
+    color: white;
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+    margin-left: auto;
+}
+
+.cart-item .remove-from-cart:hover {
+    background-color: darken(#dc3545, 10%);
+}
+
+#cart-total {
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-align: right;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.cart-page button {
+    background-color: var(--accent-color); /* Consistent with other primary actions */
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+    margin: 0 0.5rem;
+}
+
+.cart-page button:hover {
+    background-color: darken(var(--accent-color), 10%);
+}
+
+.cart-page button:last-child {
+    background-color: var(--secondary-color); /* Gray for secondary action */
+}
+
+.cart-page button:last-child:hover {
+    background-color: darken(var(--secondary-color), 10%);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .cycle-card {
+        width: 100%; /* Full width on smaller screens */
+        flex-direction: row; /* Keep image and details side-by-side */
+        align-items: center;
+    }
+
+    .card-image {
+        min-width: 100px;
+        height: 100px;
+        border-right: 1px solid var(--border-color);
+    }
+}
+
+@media (max-width: 576px) {
+    .hero h2 {
+        font-size: 2.4rem;
+    }
+
+    .hero input[type="text"] {
+        width: 90%;
+    }
+
+    .cycle-card {
+        flex-direction: column; /* Stack image and details on very small screens */
+        align-items: stretch;
+    }
+
+    .card-image {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+}
+
+/* ... other CSS rules ... */
+
+.cart-item.removing {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* ... other CSS rules ... */
+
+.cycle-card .card-details .card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.cycle-card .card-details .card-actions button {
+    /* Inherits styles from other buttons, adjust if needed */
+    flex-grow: 1;
+}
+
+.add-to-cart-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 5px;
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+    z-index: 1000; /* Ensure it's on top */
+}
+
+.add-to-cart-notification.fade-out {
+    opacity: 0;
+}
+
+/* ... other CSS rules ... */
+
+/* The Modal (background) */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+/* Modal Content/Box */
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto; /* 15% from the top and centered */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Could be more or less, depending on screen size */
+    border-radius: 8px;
+    position: relative;
+}
+
+/* Close Button */
+.close-button {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#modal-cycle-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#modal-cycle-details img {
+    max-width: 300px;
+    height: auto;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+#modal-cycle-details h3 {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+#modal-cycle-details p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+#modal-cycle-details .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#modal-cycle-details .modal-actions button {
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+#modal-cycle-details .modal-actions .add-to-cart-btn {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+}
+
+#modal-cycle-details .modal-actions .add-to-cart-btn:hover {
+    background-color: darken(var(--accent-color), 10%);
+}
+
+#modal-cycle-details .modal-actions .view-details-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+}
+
+#modal-cycle-details .modal-actions .view-details-btn:hover {
+    background-color: darken(var(--primary-color), 10%);
+}
+
+/* --- New: Sticky Header --- */
+.sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--bg-dark);
+  }
+  
+  /* --- New: Dark Mode --- */
+  body.dark-mode {
+    background-color: #1c1c1c;
+    color: #f1f1f1;
+  }
+  
+  body.dark-mode header,
+  body.dark-mode footer {
+    background-color: #000;
+    color: #fff;
+  }
+  
+  body.dark-mode .cycle-card {
+    background-color: #2a2a2a;
+    border-color: #444;
+  }
+  
+  body.dark-mode button {
+    background-color: #444;
+    color: #eee;
+    border-color: #666;
+  }
+  
+  body.dark-mode input,
+  body.dark-mode select {
+    background-color: #333;
+    color: white;
+    border-color: #666;
+  }
+  
+  /* --- New: Loader Spinner --- */
+  .loader {
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid var(--primary-color);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 2rem auto;
+  }
+  
+  .hidden {
+    display: none;
+  }
+  
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+  
+  /* --- New: Fade In Card Animation --- */
+  .cycle-card {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s forwards;
+  }
+  
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* --- New: Cart Badge --- */
+  #cart-badge {
+    background: red;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    margin-left: 5px;
+  }
+  
+  /* --- New: Dark Mode Toggle Label Styling --- */
+  .dark-mode-toggle {
+    margin-left: 1rem;
+    cursor: pointer;
+    font-size: 1.1rem;
+    user-select: none;
+  }
+  
+  .dark-mode-toggle input {
+    transform: scale(1.2);
+    margin-left: 6px;
+    cursor: pointer;
+  }
+  
+  .toast-notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #4caf50;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.3s ease-in;
+}
+
+.toast-notification.fade-out {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+.modal-content {
+    transform: scale(0.8);
+    opacity: 0;
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+.modal.open .modal-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0, 0, 0, 0.4); /* Black with opacity */
+}
+
+.modal.open {
+    display: block; /* Show the modal when open */
+}
+
+.loader {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
